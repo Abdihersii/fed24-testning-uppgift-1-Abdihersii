@@ -1,43 +1,114 @@
-/**
- * 🧑🏽‍💻 Write your tests here 🧪
- *
- * - add todo
- *   - should add a todo to an empty list (3)
- *   - should add a todo to an existing list of todos (3)
- *   - should return error and not add a todo if title is empty (2)
- *   - should return error and not add a todo with title shorter than 3 characters (2)
- * - toggle todo
- *   - should return error if todo not found (1)
- *   - should toggle a completed todo to not completed (2)
- *   - should toggle a not completed todo to completed (2)
- * - delete todo
- *   - should return error if todo not found (1)
- *   - should delete the correct todo from an existing list of todos (2)
- */
-import { addTodo, deleteTodo, toggleTodo } from "../functions";
+// src/tests/functions.test.ts
+import { addTodo, toggleTodo, deleteTodo } from "../functions";
 import { Todo } from "../types/Todo";
-import { describe, it, expect } from "vitest";
+import { beforeEach, describe, it, expect } from "vitest";
 
-describe("add todo", () => {
-	it.todo("should add a todo to an empty list", () => {});
+// 🎯 Testgrupp: addTodo
+describe("addTodo", () => {
+	let todos: Todo[];
 
-	it.todo("should add a todo to an existing list of todos", () => {});
+	beforeEach(() => {
+		todos = []; // 🧹 Återställ före varje test
+	});
 
-	it.todo("should return error and not add a todo if title is empty", () => {});
+	// 📥 Lägga till en todo i en tom lista
+	it("📥 should add a todo to an empty list", () => {
+		const result = addTodo("New Todo", todos);
+		expect(result.success).toBe(true);
+		expect(todos).toHaveLength(1);
+		expect(todos[0].title).toBe("New Todo");
+	});
 
-	it.todo("should return error and not add a todo with title shorter than 3 characters", () => {});
+	// 📚 Lägga till en todo i en befintlig lista
+	it("📚 should add a todo to an existing list of todos", () => {
+		todos = [
+			{ id: 1, title: "First Todo", completed: false },
+			{ id: 2, title: "Second Todo", completed: true },
+		];
+		const result = addTodo("Third Todo", todos);
+		expect(result.success).toBe(true);
+		expect(todos).toHaveLength(3);
+		expect(todos[2].title).toBe("Third Todo");
+	});
+
+	// 🚫 Felhantering: Tom titel
+	it("🚫 should return error and not add a todo if title is empty", () => {
+		const result = addTodo("", todos);
+		expect(result.success).toBe(false);
+		if (!result.success) {
+			expect(result.error).toBe("Title cannot be empty");
+		}
+	});
+
+	// 📏 Felhantering: Titel för kort
+	it("📏 should return error and not add a todo with title shorter than 3 characters", () => {
+		const result = addTodo("Hi", todos);
+		expect(result.success).toBe(false);
+		if (!result.success) {
+			expect(result.error).toBe("Title must be at least 3 characters long");
+		}
+	});
 });
 
-describe("toggle todo", () => {
-	it.todo("should return error if todo not found", () => {});
+// 🎯 Testgrupp: toggleTodo
+describe("toggleTodo", () => {
+	let todos: Todo[];
 
-	it.todo("should toggle a completed todo to not completed", () => {});
+	beforeEach(() => {
+		todos = [
+			{ id: 1, title: "First Todo", completed: false },
+			{ id: 2, title: "Second Todo", completed: true },
+		];
+	});
 
-	it.todo("should toggle a not completed todo to completed", () => {});
+	// 🔍 Todo hittades inte
+	it("🔍 should return error if todo not found", () => {
+		const result = toggleTodo(3, todos);
+		expect(result.success).toBe(false);
+		if (!result.success) {
+			expect(result.error).toBe("Todo not found");
+		}
+	});
+
+	// 🔄 Toggle completed till not completed
+	it("🔄 should toggle a completed todo to not completed", () => {
+		const result = toggleTodo(2, todos);
+		expect(result.success).toBe(true);
+		expect(todos[1].completed).toBe(false);
+	});
+
+	// 🔄 Toggle not completed till completed
+	it("🔄 should toggle a not completed todo to completed", () => {
+		const result = toggleTodo(1, todos);
+		expect(result.success).toBe(true);
+		expect(todos[0].completed).toBe(true);
+	});
 });
 
-describe("delete todo", () => {
-	it.todo("should return error if todo not found", () => {});
+// 🎯 Testgrupp: deleteTodo
+describe("deleteTodo", () => {
+	let todos: Todo[];
 
-	it.todo("should delete the correct todo from an existing list of todos", () => {});
+	beforeEach(() => {
+		todos = [
+			{ id: 1, title: "First Todo", completed: false },
+			{ id: 2, title: "Second Todo", completed: true },
+		];
+	});
+
+	// 🔍 Todo hittades inte
+	it("🔍 should return error if todo not found", () => {
+		const result = deleteTodo(3, todos);
+		expect(result.success).toBe(false);
+		if (!result.success) {
+			expect(result.error).toBe("Todo not found");
+		}
+	});
+
+	// 🗑️ Ta bort rätt todo
+	it("🗑️ should delete the correct todo from an existing list of todos", () => {
+		const result = deleteTodo(1, todos);
+		expect(result.success).toBe(true);
+		expect(todos).toHaveLength(1);
+	});
 });
