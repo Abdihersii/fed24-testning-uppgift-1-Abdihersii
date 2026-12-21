@@ -40,6 +40,18 @@ describe("addTodo", () => {
 		}
 	});
 
+	it("should reject whitespace-only titles", () => {
+		const result = addTodo(" \t ", todos);
+		expect(result.success).toBe(false);
+		expect(todos).toHaveLength(0);
+	});
+
+	it("should trim a valid title before saving it", () => {
+		const result = addTodo("  Review release  ", todos);
+		expect(result.success).toBe(true);
+		expect(todos[0].title).toBe("Review release");
+	});
+
 	// 📏 Felhantering: Titel för kort
 	it("📏 should return error and not add a todo with title shorter than 3 characters", () => {
 		const result = addTodo("Hi", todos);

@@ -8,8 +8,10 @@ import { Result } from "./types/Result";
  * @param todos Todos-array
  */
 export const addTodo = (title: string, todos: Todo[]): Result => {
+	const normalizedTitle = title.trim();
+
 	// check if title is empty
-	if (title === "") {
+	if (normalizedTitle === "") {
 		return {
 			success: false,
 			error: "Title cannot be empty",
@@ -17,7 +19,7 @@ export const addTodo = (title: string, todos: Todo[]): Result => {
 	}
 
 	// check if title isn't long enough
-	if (title.length < 3) {
+	if (normalizedTitle.length < 3) {
 		return {
 			success: false,
 			error: "Title must be at least 3 characters long",
@@ -31,7 +33,7 @@ export const addTodo = (title: string, todos: Todo[]): Result => {
 	// push todo into list of todos
 	const newTodo: Todo = {
 		id,
-		title,
+		title: normalizedTitle,
 		completed: false,
 	};
 	todos.push(newTodo);
