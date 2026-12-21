@@ -2,38 +2,61 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8" />
-	<link rel="icon" href="https://fav.farm/🤭" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>FED24 Unit Testing</title>
+	<meta name="theme-color" content="#101722" />
+	<meta name="description" content="A simple todo list for adding, completing, and removing tasks." />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Todos — A simple task list" />
+	<meta property="og:description" content="Add tasks, mark them complete, and keep a clear list of what is next." />
+	<meta property="og:image" content="https://raw.githubusercontent.com/Abdihersii/fed24-testning-uppgift-1-Abdihersii/main/public/social-preview.png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Todos — A simple task list" />
+	<meta name="twitter:description" content="Add tasks, mark them complete, and keep a clear list of what is next." />
+	<meta name="twitter:image" content="https://raw.githubusercontent.com/Abdihersii/fed24-testning-uppgift-1-Abdihersii/main/public/social-preview.png" />
+	<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+	<title>Todos — A simple task list</title>
 </head>
 
 <body class="bg-dark text-white">
-	<div id="app" class="container my-3">
-		<h1>Todos</h1>
+	<main id="app" class="container todo-page">
+		<header class="todo-header">
+			<p class="todo-eyebrow">A small task list</p>
+			<h1>Todos</h1>
+			<p class="todo-intro">Keep track of what needs to get done.</p>
+		</header>
 
-		<ul id="todos" class="todos list-group mb-5"></ul>
+		<section class="todo-panel" aria-labelledby="tasks-heading">
+			<h2 id="tasks-heading" class="h4 mb-3">Your tasks</h2>
+			<p id="empty-state" class="todo-empty" role="status">No tasks yet. Add one below to get started.</p>
+			<ul id="todos" class="todos list-group" aria-label="Your todo list"></ul>
+		</section>
 
-		<h2 class="mb-3">Create a new Todo</h2>
-		<form id="new-todo-form">
-			<div class="form-group mb-2">
+		<section class="todo-panel todo-form-panel" aria-labelledby="new-task-heading">
+			<h2 id="new-task-heading" class="h4 mb-3">Add a task</h2>
+			<form id="new-todo-form" novalidate>
+				<div class="form-group mb-3">
+					<label for="new-todo-title" class="form-label">Task description</label>
 				<input
 					type="text"
 					id="new-todo-title"
 					name="title"
 					class="form-control"
-					placeholder="Enter a description of your new todo..."
+					placeholder="For example, review the project brief"
+					aria-describedby="error"
 				/>
 			</div>
 
-			<div id="error" class="alert alert-danger hide" role="alert">
-				Please enter a title!
+			<div id="error" class="alert alert-danger hide" role="alert" aria-live="assertive"></div>
+			<div id="todo-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+			<div class="todo-actions">
+				<button type="submit" class="btn btn-success">Add task</button>
+				<button type="reset" class="btn btn-outline-light">Clear field</button>
 			</div>
+			</form>
+		</section>
 
-			<button type="submit" class="btn btn-success">Create</button>
-			<button type="reset" class="btn btn-warning">Reset</button>
-		</form>
-
-	</div>
+	</main>
 
 	<script type="module" src="/src/main.ts"></script>
 </body>

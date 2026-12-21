@@ -11,19 +11,30 @@ export const renderTodos = (todos: Todo[]) => {
 		document.querySelector<HTMLUListElement>("#todos")!,
 		transformTodosToHtml(todos)
 	);
+	const emptyState = document.querySelector<HTMLParagraphElement>("#empty-state");
+	if (emptyState) emptyState.hidden = todos.length > 0;
 };
+
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
+	"&": "&amp;",
+	"<": "&lt;",
+	">": "&gt;",
+	'"': "&quot;",
+	"'": "&#39;",
+}[char]!));
 
 // transform todos to HTML(-string)
 export const transformTodosToHtml = (todos: Todo[]) => {
 	return todos
-		.map((todo) =>
-			`<li class="list-group-item todo ${todo.completed ? 'completed' : ''}" data-todo-id="${todo.id}">
-				<span class="todo-title">${todo.title}</span>
+		.map((todo) => {
+			const title = escapeHtml(todo.title);
+			return `<li class="list-group-item todo ${todo.completed ? 'completed' : ''}" data-todo-id="${todo.id}">
+				<button type="button" class="todo-title" aria-pressed="${todo.completed}">${title}</button>
 				${todo.completed
-					? '<span class="delete-todo" role="button" title="Delete todo">🗑️</span>'
+					? `<button type="button" class="delete-todo" aria-label="Delete task: ${title}">Delete</button>`
 					: ''
 				}
-			</li>`
-		)
+			</li>`;
+		})
 		.join("");
 };
